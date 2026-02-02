@@ -1,6 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////
 //
-// Copyright (c) 2013-2025 Dawson Dean
+// Copyright (c) 2013-2026 Dawson Dean
 //
 // Permission is hereby granted, free of charge, to any person obtaining a
 // copy of this software and associated documentation files (the "Software"),
@@ -355,6 +355,7 @@ OnPlanTypeButton(button) {
 //
 // [WritePlanHeader]
 //
+// 2026-1-27 - Add PMHxESRD and PHxAllergyACE
 ////////////////////////////////////////////////////////////////////////////////
 function 
 WritePlanHeader() {
@@ -443,7 +444,7 @@ WritePlanHeader() {
     // HISTORIES:
     // Past Medical History
     optionNameList = ["PMHxHypertension", "PMHxDiabetes", "PMHxHeartFailure", "PMHxCOPD", "PMHxCirrhosis",
-                        "PMHxCoronaryArteryDisease", "PMHxCKD", "PMHxStroke", "PMHxHypoThyroid", "PMHxAnxiety",
+                        "PMHxCoronaryArteryDisease", "PMHxESRD", "PMHxCKD", "PMHxStroke", "PMHxHypoThyroid", "PMHxAnxiety",
                         "PMHxAFib", "PMHxDepression", "PMHxTobacco", "PMHxEtOH"];
     WriteListOfSelectedMedHistoryItems(activeControlPanel, "Medical History:", optionNameList);
     WriteTextLine("");
@@ -485,7 +486,7 @@ WritePlanHeader() {
     WriteTextLine("");
 
     // Allergies
-    optionNameList = ["PHxAllergyPenicillins", "PHxAllergySulfa"];
+    optionNameList = ["PHxAllergyPenicillins", "PHxAllergySulfa", "PHxAllergyACE"];
     WriteHistoryItem(activeControlPanel, "Allergies: ", optionNameList, "No Known Drug Allergies");
     WriteTextLine("");
 
@@ -2138,6 +2139,38 @@ WriteListOfSelectedValuesWithDescriptions(activeControlPanel, optionNameList, va
         WriteComment(planStr);
     }
 } // WriteListOfSelectedValuesWithDescriptions
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////
+//
+// [GetListOfSelectedValues]
+//
+// var optionNameList = [ 'p0', 'p1', 'p2' ]; 
+// strList = GetListOfSelectedValues(activeControlPanel, optionNameList)
+////////////////////////////////////////////////////////////////////////////////
+function 
+GetListOfSelectedValues(activeControlPanel, optionNameList) {
+    var currentOptionName;
+    var currentOptionValue;
+    var wordListStr = "";
+
+    for (index = 0; index < optionNameList.length; index++) {
+        currentOptionName = optionNameList[index];
+        currentOptionValue = MedNote_GetCPOptionValue(currentOptionName);
+        if (currentOptionValue) {
+            if (wordListStr != "") {
+                wordListStr = wordListStr + ", ";
+            }
+            wordListStr = wordListStr + currentOptionValue;
+        }
+    } // for (index = 0; index < optionNameList.length; index++)
+
+    return(wordListStr);
+} // GetListOfSelectedValues
+
+
 
 
 

@@ -152,7 +152,7 @@
     <td><input type="button" id="PneumoniaPlan" value="Pneumonia" class="planOffStyle" onclick="OnPlanButton(this)" ></td>
     <td><input type="button" id="CADPlan" value="CAD" class="planOffStyle" onclick="OnPlanButton(this)" ></td>
     <td><input type="button" id="CHFPlan" value="CHF" class="planOffStyle" onclick="OnPlanButton(this)" ></td>
-    <td><input type="button" id="COPDPlan" value="COPD class="planOffStyle" onclick="OnPlanButton(this)" ></td>
+    <td><input type="button" id="COPDPlan" value="COPD" class="planOffStyle" onclick="OnPlanButton(this)" ></td>
     <td><input type="button" id="AFibPlan" value="A-Fib" class="planOffStyle" onclick="OnPlanButton(this)" ></td>
     <td><input type="button" id="AsthmaPlan" value="Asthma" class="planOffStyle" onclick="OnPlanButton(this)" ></td>
     <td><input type="button" id="OSAPlan" value="OSA" class="planOffStyle" onclick="OnPlanButton(this)" ></td>
@@ -292,90 +292,90 @@ Dr Gareth Gilkey - He taught me through his example what it means to be a doctor
 <h3><u>Formulae and their required lab value inputs</u></h3>
 <p>
 	<ul>
-    <p><li>Total Body Water - I use just weight, but can improve the estimate if also given male/female, weight, height, age.
+        <li>Total Body Water - I use just weight, but can improve the estimate if also given male/female, weight, height, age.
         <br>References:
         <ul>
-        <p><li>Watson PE, Watson ID, Batt RD. Total body water volumes for adult males and females estimated from simple anthropometric measurements. Am J Clin Nutr 33:27-39, 1980.
-        <p><li>Hume R, Weyers E. Relationship between total body water and surface area in normal and obese subjects. J Clin Pathol 24:234-238, 1971.
-        <p><li>Chertow GM, Lowrie EG, Lew NL, Lazarus JM. Development of a population-specific regression equation to estimate total body water in hemodialysis patients. Kid Int 51:1578-1582, 1997.
+        <li>Watson PE, Watson ID, Batt RD. Total body water volumes for adult males and females estimated from simple anthropometric measurements. Am J Clin Nutr 33:27-39, 1980.
+        <li>Hume R, Weyers E. Relationship between total body water and surface area in normal and obese subjects. J Clin Pathol 24:234-238, 1971.
+        <li>Chertow GM, Lowrie EG, Lew NL, Lazarus JM. Development of a population-specific regression equation to estimate total body water in hemodialysis patients. Kid Int 51:1578-1582, 1997.
         </ul>
         
-    <p><li>Adjusted Sodium - Sodium, Glucose (I need to add support for LDL and maybe Total Protein here)
+    <li>Adjusted Sodium - Sodium, Glucose (I need to add support for LDL and maybe Total Protein here)
 
-    <p><li>Anion Gap - Sodium, Chloride, Bicarbonate
+    <li>Anion Gap - Sodium, Chloride, Bicarbonate
           
-    <p><li>Urine Anion Gap - UrineSodium, UrinePotassium, UrineChloride
+    <li>Urine Anion Gap - UrineSodium, UrinePotassium, UrineChloride
             
-    <p><li>GFR - Either this comes from the EMR, or else Creatinine, Age, male/female, causasian/other
+    <li>GFR - Either this comes from the EMR, or else Creatinine, Age, male/female, causasian/other
 
-    <p><li>Creatinine Clearance (This may seem odd, but it's still used for a lot of drug dosing) - age, weight, creatinine
+    <li>Creatinine Clearance (This may seem odd, but it's still used for a lot of drug dosing) - age, weight, creatinine
 
-    <p><li>Adjusted Calcium - Albumin
+    <li>Adjusted Calcium - Albumin
 
-    <p><li>Framingham - Age, HDL, Total Cholesterol, Systolic BP, on/off BP meds, smoker?, diabetic?
+    <li>Framingham - Age, HDL, Total Cholesterol, Systolic BP, on/off BP meds, smoker?, diabetic?
 
-	<p><li>2 and 5 year ESRD risk - GFR, Urine Creatinine, Urine Albumin, Age, Calcium, Phos, Albumin, Bicarbonate
+	<li>2 and 5 year ESRD risk - GFR, Urine Creatinine, Urine Albumin, Age, Calcium, Phos, Albumin, Bicarbonate
         <br>References:
         <ul>
-		<p><li>Tangri N, Stevens LA, Griffith J, et al. "A predictive model for progression of chronic kidney disease to kidney failure" JAMA. 2011;305(15)
-		<p><li>Tangri N, Grams ME, Levey AS et al, "Multinational Assessment of Accuracy of Equations for Predicting Risk of Kidney Failure: A Meta-analysis", JAMA. 2016;315(2):1-11
+		<li>Tangri N, Stevens LA, Griffith J, et al. "A predictive model for progression of chronic kidney disease to kidney failure" JAMA. 2011;305(15)
+		<li>Tangri N, Grams ME, Levey AS et al, "Multinational Assessment of Accuracy of Equations for Predicting Risk of Kidney Failure: A Meta-analysis", JAMA. 2016;315(2):1-11
 		</ul>
 		
-	<p><li>Urea Reduction Ratio - Pre and Post BUN immediately before and after dialysis. URR is usually measured only once every 12 to 14 treatments, which is once a month. Target *average* URR over 65%
+	<li>Urea Reduction Ratio - Pre and Post BUN immediately before and after dialysis. URR is usually measured only once every 12 to 14 treatments, which is once a month. Target *average* URR over 65%
 
-	<p><li>Kt/v - Pre and Post BUN immediately before and after dialysis, Pre and Post weight immediately before and after dialysis, HD time. This assumes 3 sessions per week (I can change that later if needed). I also use the filter type and blood flow rate for a predicted theoretical Kt/v
+	<li>Kt/v - Pre and Post BUN immediately before and after dialysis, Pre and Post weight immediately before and after dialysis, HD time. This assumes 3 sessions per week (I can change that later if needed). I also use the filter type and blood flow rate for a predicted theoretical Kt/v
         <br>References:
         <ul>
-		<p><li>Single Pool Kt/V: Daugirdas JT, "Second generation logarithmic estimates of single-pool variable volume Kt/V: an analysis of error", J Am Soc Nephrol. 1993 Nov;4(5):1205-13. http://www.ncbi.nlm.nih.gov/pubmed/8305648
+		<li>Single Pool Kt/V: Daugirdas JT, "Second generation logarithmic estimates of single-pool variable volume Kt/V: an analysis of error", J Am Soc Nephrol. 1993 Nov;4(5):1205-13. http://www.ncbi.nlm.nih.gov/pubmed/8305648
 
-        <p><li>Equilibrated Kt/V: Leypoldt et al, http://onlinelibrary.wiley.com/doi/10.1111/j.1525-139X.2006.00132.x/full
+        <li>Equilibrated Kt/V: Leypoldt et al, http://onlinelibrary.wiley.com/doi/10.1111/j.1525-139X.2006.00132.x/full
 
-        <p><li>Standard Kt/V (stdKt/V): Leypoldt et al, http://onlinelibrary.wiley.com/doi/10.1111/j.1525-139X.2006.00132.x/full
+        <li>Standard Kt/V (stdKt/V): Leypoldt et al, http://onlinelibrary.wiley.com/doi/10.1111/j.1525-139X.2006.00132.x/full
 		</ul>
 
-	<p><li>Serum osmolality - Sodium, Glucose, BUN
+	<li>Serum osmolality - Sodium, Glucose, BUN
 
-	<p><li>MELD - Creatinine, INR, Total Bilirubin
+	<li>MELD - Creatinine, INR, Total Bilirubin
         <br>References:
         <ul>
-		<p><li>Ming Jiang, Fei Liu, Wu-Jun Xiong, Lan Zhong, and Xi-Mei Chen, "Comparison of four models for end-stage liver disease in evaluating the prognosis of cirrhosis" World J Gastroenterol. 2008 Nov 14; 14(42): 6546–6550, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2773344/
+		<li>Ming Jiang, Fei Liu, Wu-Jun Xiong, Lan Zhong, and Xi-Mei Chen, "Comparison of four models for end-stage liver disease in evaluating the prognosis of cirrhosis" World J Gastroenterol. 2008 Nov 14; 14(42): 6546–6550, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2773344/
 		</ul>
 
-	<p><li>Maddrey Discriminant Function - PT, Creatinine, Total Bilirubin
+	<li>Maddrey Discriminant Function - PT, Creatinine, Total Bilirubin
         <br>References:
         <ul>
-            <p><li>Maddrey WC, Boitnott JK, Bedine MS, Weber FL, Mezey E, White RI, "Corticosteroid therapy of alcoholic hepatitis" Gastroenterology 75 (2): 193–9. PMID 352788
-            <p><li>Soultati AS, et. al. "Predicting utility of a model for end stage liver disease in alcoholic liver disease" World J Gastroenterol 2006 July 07;12(25):4020-4025
-		</ul>
-		
-
-    <p><li>Child-Pugh - INR, Total Bilirubin, Albumin, Ascites, Encephalopathy
-        <br>References:
-        <ul>
-        <p><li>François Durand, Dominique Valla, "Assessment of the prognosis of cirrhosis: Child–Pugh versus MELD", Journal of hepatology April 2005 Volume 42, Issue 1, Supplement, Pages S100–S107
+            <li>Maddrey WC, Boitnott JK, Bedine MS, Weber FL, Mezey E, White RI, "Corticosteroid therapy of alcoholic hepatitis" Gastroenterology 75 (2): 193–9. PMID 352788
+            <li>Soultati AS, et. al. "Predicting utility of a model for end stage liver disease in alcoholic liver disease" World J Gastroenterol 2006 July 07;12(25):4020-4025
 		</ul>
 		
-	<p><li>Aa Gradient - PaO2, PaCO2. Normal gradient is below 10. A high Aa gradient means impaired diffusion or VQ mismatch due to shunting. This assumes 100% humidity at sea level and a respiratory quotient of 0.8
 
-	<p><li>Free Water Deficit - Sodium, Weight
+    <li>Child-Pugh - INR, Total Bilirubin, Albumin, Ascites, Encephalopathy
+        <br>References:
+        <ul>
+        <li>François Durand, Dominique Valla, "Assessment of the prognosis of cirrhosis: Child–Pugh versus MELD", Journal of hepatology April 2005 Volume 42, Issue 1, Supplement, Pages S100–S107
+		</ul>
+		
+	<li>Aa Gradient - PaO2, PaCO2. Normal gradient is below 10. A high Aa gradient means impaired diffusion or VQ mismatch due to shunting. This assumes 100% humidity at sea level and a respiratory quotient of 0.8
 
-	<p><li>Electrolyte-Free Water Clearance - Urine Volume (in liters), serum Sodium, urine Sodium, Urine Potassium
+	<li>Free Water Deficit - Sodium, Weight
+
+	<li>Electrolyte-Free Water Clearance - Urine Volume (in liters), serum Sodium, urine Sodium, Urine Potassium
 		<br>References:
 		<ul>
-		<p><li>Minhtri K. Nguyen and Ira Kurtz, "Derivation of a new formula for calculating urinary electrolyte-free water clearance based on the Edelman equation" Am J Physiol Renal Physiol 288: F1–F7, 2005; http://ajprenal.physiology.org/content/ajprenal/288/1/F1.full.pdf
+		<li>Minhtri K. Nguyen and Ira Kurtz, "Derivation of a new formula for calculating urinary electrolyte-free water clearance based on the Edelman equation" Am J Physiol Renal Physiol 288: F1–F7, 2005; http://ajprenal.physiology.org/content/ajprenal/288/1/F1.full.pdf
 		</ul>
 
-	<p><li>Trans-Tubular Potassium Gradient - Sodium, Glucose, BUN, Potassium, Urine Potassium, Urine Osmolality
+	<li>Trans-Tubular Potassium Gradient - Sodium, Glucose, BUN, Potassium, Urine Potassium, Urine Osmolality
                                 
-	<p><li>FENa - Fractional Excretion Sodium - Serum Creatinine, Urine Creatinine, Serum Sodium, urine Sodium
+	<li>FENa - Fractional Excretion Sodium - Serum Creatinine, Urine Creatinine, Serum Sodium, urine Sodium
                                
-	<p><li> FEUrea Fractional Excretion Urea - Serum Creatinine, Urine Creatinine, BUN, urine Urea
+	<li> FEUrea Fractional Excretion Urea - Serum Creatinine, Urine Creatinine, BUN, urine Urea
 
-	<p><li>Fractional Excretion Phos - Serum Creatinine, Urine Creatinine, serum Phos, urine Phos
+	<li>Fractional Excretion Phos - Serum Creatinine, Urine Creatinine, serum Phos, urine Phos
 
-	<p><li>Fractional Excretion Calcium - Serum Creatinine, Urine Creatinine, serum Calcium, urine Calcium
+	<li>Fractional Excretion Calcium - Serum Creatinine, Urine Creatinine, serum Calcium, urine Calcium
 
-	<p><li>Fractional Excretion Urate - Serum Creatinine, Urine Creatinine, serum Uric Acid, urine Uric Acid
+	<li>Fractional Excretion Urate - Serum Creatinine, Urine Creatinine, serum Uric Acid, urine Uric Acid
 
 </ul>
 </div>
@@ -565,6 +565,7 @@ to insert the appropriate elements into the control panel. -->
     </tr>
     <tr>
         <td></td>
+        <td><input type="button" id="PMHxESRD" value="ESRD" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="PMHxCKD" value="CKD" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="PMHxCOPD" value="COPD" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="PMHxCirrhosis" value="Cirrhosis" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
@@ -715,6 +716,7 @@ to insert the appropriate elements into the control panel. -->
         <td><input type="button" value="Common" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
         <td><input type="button" id="PHxAllergyPenicillins" value="PCN" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="PHxAllergySulfa" value="Sulfa" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="PHxAllergyACE" value="ACEi" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 </table>
 
@@ -1161,7 +1163,7 @@ to insert the appropriate elements into the control panel. -->
 <div xID="CPBody">
 
     <!-- MELD Calculator Inputs -->
-    <table border="0" style="width:400px; white-space:nowrap; text-align:right; padding:10px; border-collapse: collapse">
+    <table border="0" style="width:400px; white-space:nowrap; text-align:right; padding:5px; border-collapse: collapse">
     <tr>
         <td>MELD: &nbsp;&nbsp;&nbsp;&nbsp;</td>
         <td class="LabInCellStyle">Cr&nbsp;<input type="text" class="smallTextBox" id="InputCreatinine_CP" value=""></td> 
@@ -1172,6 +1174,13 @@ to insert the appropriate elements into the control panel. -->
         <td>&nbsp;&nbsp;&nbsp;&nbsp;<input type="button" id="Cirrhosis_Ascites_Modifier" value="No Ascites" class="CPOptionOnStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td>&nbsp;&nbsp;&nbsp;&nbsp;<input type="button" id="Cirrhosis_Encephalopathy_Modifier" value="No Confusion" class="CPOptionOnStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr> 
+
+    <tr>
+        <td>R Factor: &nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td class="LabInCellStyle">ALT&nbsp;<input type="text" class="smallTextBox" id="InputALT_CP" value=""></td> 
+        <td class="LabInCellStyle">ALP&nbsp;<input type="text" class="smallTextBox" id="InputALP_CP" value=""></td>  
+    </tr> 
+
     </table>
     <table border="0" style="width:400px; white-space:nowrap; text-align:left; padding:10px; border-collapse: collapse">
     <tr style="text-align:left;">
@@ -1205,6 +1214,7 @@ to insert the appropriate elements into the control panel. -->
     <tr>
         <td><input type="button" value="Scores" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
         <td><input type="button" id="CirrhosisMELDOption" value="MELD" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="CirrhosisRFactorOption" value="R Factor" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
 
@@ -1352,23 +1362,23 @@ These usually present when portal pressure gradients is 10mm Hg or more.
 <br><br><br>
 <u><b>Formulae and their required lab value inputs</b></u>
     <ul>
-    <p><li>MELD - Creatinine, INR, Total Bilirubin, Sodium
+    <li>MELD - Creatinine, INR, Total Bilirubin, Sodium
         <br>References:
         <ul>
-	<p><li>Ming Jiang, Fei Liu, Wu-Jun Xiong, Lan Zhong, and Xi-Mei Chen, "Comparison of four models for end-stage liver disease in evaluating the prognosis of cirrhosis" World J Gastroenterol. 2008 Nov 14; 14(42): 6546–6550, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2773344/
+	<li>Ming Jiang, Fei Liu, Wu-Jun Xiong, Lan Zhong, and Xi-Mei Chen, "Comparison of four models for end-stage liver disease in evaluating the prognosis of cirrhosis" World J Gastroenterol. 2008 Nov 14; 14(42): 6546–6550, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2773344/
 	</ul>
 
-    <p><li>Maddrey Discriminant Function - PT, Creatinine, Total Bilirubin
+    <li>Maddrey Discriminant Function - PT, Creatinine, Total Bilirubin
         <br>References:
         <ul>
-            <p><li>Maddrey WC, Boitnott JK, Bedine MS, Weber FL, Mezey E, White RI, "Corticosteroid therapy of alcoholic hepatitis" Gastroenterology 75 (2): 193–9. PMID 352788
-            <p><li>Soultati AS, et. al. "Predicting utility of a model for end stage liver disease in alcoholic liver disease" World J Gastroenterol 2006 July 07;12(25):4020-4025
+            <li>Maddrey WC, Boitnott JK, Bedine MS, Weber FL, Mezey E, White RI, "Corticosteroid therapy of alcoholic hepatitis" Gastroenterology 75 (2): 193–9. PMID 352788
+            <li>Soultati AS, et. al. "Predicting utility of a model for end stage liver disease in alcoholic liver disease" World J Gastroenterol 2006 July 07;12(25):4020-4025
 		</ul>
 
-    <p><li>Child-Pugh - INR, Total Bilirubin, Albumin, Ascites, Encephalopathy
+    <li>Child-Pugh - INR, Total Bilirubin, Albumin, Ascites, Encephalopathy
         <br>References:
         <ul>
-        <p><li>François Durand, Dominique Valla, "Assessment of the prognosis of cirrhosis: Child–Pugh versus MELD", Journal of hepatology April 2005 Volume 42, Issue 1, Supplement, Pages S100–S107
+        <li>François Durand, Dominique Valla, "Assessment of the prognosis of cirrhosis: Child–Pugh versus MELD", Journal of hepatology April 2005 Volume 42, Issue 1, Supplement, Pages S100–S107
 	</ul>
 </ul>
 </div> <!-- xID="CPHintText" -->
@@ -1677,29 +1687,30 @@ These usually present when portal pressure gradients is 10mm Hg or more.
 
     <b><u>Workup</u></b>
     <table border="0" style="border-spacing:0.1em; padding:10px;">
-
     <tr>
         <td><input type="button" value="General" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
-        <td><input type="button" id="AcidBaseCheckVBGOption" value="Check VBG" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="AcidBaseUrinepHOption" value="Check UA" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="AcidBaseCheckVBGOption" value="VBG" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="AcidBaseCheckABGOption" value="ABG" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="AcidBaseUrinepHOption" value="UA" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
         <td><input type="button" value="Gap Acidosis" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
-        <td><input type="button" id="AcidBaseCheckLactateOption" value="Check Lactate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="AcidBaseCheckCKOption" value="Check CK" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="AcidBaseCheckOsmGapOption" value="Check Osm Gap" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="AcidBaseCheckLactateOption" value="Lactate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="AcidBaseCheckDLactateOption" value="D-Lactate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="AcidBaseCheckCKOption" value="CK" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="AcidBaseCheckOsmGapOption" value="Osm Gap" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
         <td><input type="button" value="Non-Gap Acidosis" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
-        <td><input type="button" id="AcidBaseCheckUrineLytesOption" value="Check U-Lytes" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="AcidBaseCheckAldoReninOption" value="Check Aldo" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="AcidBaseCheckUrineLytesOption" value="U-Lytes" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="AcidBaseCheckAldoReninOption" value="Aldo" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
         <td><input type="button" value="Alkalosis" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
-        <td><input type="button" id="AcidBaseCheckUClOption" value="Check U-Cl" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="AcidBaseCheckUClOption" value="U-Chloride" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 </table>
 
@@ -2458,40 +2469,65 @@ Renal Tubular Acidosis:
     <!-- Main Commands -->
     <table border="0" style="border-spacing:0.1em; padding:10px;">
     <tr>
-        <td><input type="button" value="Status" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
-        <td><input type="button" id="HypONaShowCurrentNaOption" value="Current Na" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaShowAdjustedNaOption" value="Adjusted Na" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaNeuroSxOption" value="No Neuro Sx" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaShowSOsmOption" value="Show S Osm" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-    </tr>
-
-    <tr>
         <td><input type="button" value="Explanation" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
         <td><input type="button" id="HypONaExplainOption" value="Explain" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
+        <td><input type="button" value="Status" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
+        <td><input type="button" id="HypONaShowCurrentNaOption" value="Current Na" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaShowAdjustedNaOption" value="Adjusted Na" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaShowSOsmOption" value="Show S Osm" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+    </tr>
+
+    <tr>
+        <td><input type="button" value="Neuro Status" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
+        <td><input type="button" id="HypONaNeuroSxOption" value="No Neuro Sx" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaHASxOption" value="Headache" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaConfusionSxOption" value="Confusions" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaSeizuresSxOption" value="Seizures" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+    </tr>
+
+    <tr>
         <td><input type="button" value="ADH Status" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
         <td><input type="button" id="HypONaHighADHOption" value="High ADH" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaShowUClOption" value="U Cl" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaShowUOsmOption" value="U Osm" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaShowFreeWaterClearanceOption" value="Water Clear" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaExplainHighUOsmOption" value="Explain U Osm" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaShowFreeWaterClearanceOption" value="Show Clearance" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaExplainFreeWaterClearanceOption" value="Explain Clearance" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
         <td><input type="button" value="Aldo Status" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
         <td><input type="button" id="HypONaAldoStatusOption" value="High Aldo" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaShowUNaOption" value="U-Na Low" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaShowUKOption" value="U-K High" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaResultofNaChallengeOption" value="Fluid Response" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+    </tr>
+
+    <tr>
+        <td></td>
+        <td><input type="button" id="HypONaLowKStatusOption" value="Low K" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaShowBicarbOption" value="Bicarb High" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaExplainAldoOption" value="Explain Aldo" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
-        <td><input type="button" value="Aldo Markers" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
-        <td><input type="button" id="HypONaResultofNaChallengeOption" value="Fluid Response" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaShowUNaOption" value="U-Na Low" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaShowUKOption" value="U-K High" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaShowUrateOption" value="Urate High" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaShowBicarbOption" value="Bicarb High" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" value="Volume Status" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
+        <td><input type="button" id="HypONaHypovolemicStatusOption" value="Hypovolemic" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaTachycardicStatusOption" value="Tachycardic" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaNormalBPStatusOption" value="Normal BP" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaJVDStatusOption" value="No JVD" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaRalesStatusOption" value="Rales" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaEdemaStatusOption" value="Edema" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+    </tr>
+
+    <tr>
+        <td></td>
+        <td><input type="button" id="HypONaPoorPOStatusOption" value="Poor PO" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaDiureticChangeStatusOption" value="Diuretic Changes" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaGILossStatusOption" value="Diarrhea" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
@@ -2500,6 +2536,12 @@ Renal Tubular Acidosis:
         <td><input type="button" id="HypONaPneumoniaOption" value="Pneumonia" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaSepticEmboliOption" value="Septic Emboli" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaInterstitialOption" value="Interstitial" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+    </tr>
+
+    <tr>
+        <td><input type="button" value="Hypona Meds" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
+        <td><input type="button" id="HypONaThiazideOption" value="Thiazide" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaTMPSMXOption" value="TMP-SMX" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
@@ -2528,20 +2570,38 @@ Renal Tubular Acidosis:
 
     <tr>
         <td><input type="button" value="Causes" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
+        <td><input type="button" id="HypONaMedicationOption" value="Medications" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaCirrhosisOption" value="Cirrhosis" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaVolumeDepletionOption" value="Volume Depletion" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaHypoVolemiaOption" value="Hypovolemia" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaHighIntakeOption" value="High Intake" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaSIADHOption" value="SIADH" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaHypoVolemiaOption" value="Hypovolemia" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
         <td>&nbsp;</td>
-        <td><input type="button" id="HypONaHypotensionOption" value="Hypotension" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaOverDiuresisOption" value="Over Diuresis" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaCHFOption" value="Heart Failure" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaMalnutritionOption" value="Malnutrition" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaAdrenalOption" value="Adrenal Insuff" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+    </tr>
+
+    <tr>
+        <td><input type="button" value="Workup" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
+        <td><input type="button" id="HypONaCheckNaQ6hOption" value="Check Na Q6h" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaNeuroChecksOption" value="Neuro checks" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaSeizurePrecautionsOption" value="Seizure precautions" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaCheckUOsmOption" value="Urine Osm" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaCheckULytesOption" value="Check Urine Lytes" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+    </tr>
+
+    <tr>
+        <td>&nbsp;</td>
+        <td><input type="button" id="HypONaCheckSOsmOption" value="Serum Osm" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaCheckTSHOption" value="Check TSH" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaAMcortisolOption" value="Cortisol" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaAldoReninOption" value="Aldo-Renin" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <!-- <td><input type="button" id="HypONaCheckUrateOption" value="Check Urate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td> -->
+        <td><input type="button" id="HypONaCheckLipidsOption" value="Check Lipids" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
@@ -2552,57 +2612,59 @@ Renal Tubular Acidosis:
     </tr>
 
     <tr>
-        <td><input type="button" value="Workup" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
-        <td><input type="button" id="HypONaCheckNaQ6hOption" value="Check Na Q6h" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaCheckUOsmOption" value="Urine Osm" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaCheckULytesOption" value="Check Urine Lytes" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-    </tr>
-
-    <tr>
-        <td>&nbsp;</td>
-        <td><input type="button" id="HypONaCheckTSHOption" value="Check TSH" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaCheckSOsmOption" value="Serum Osm" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaCheckUrateOption" value="Check Urate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaCheckLipidsOption" value="Check Lipids" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaAMcortisolOption" value="AM cortisol" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-    </tr>
-
-    <tr>
         <td><input type="button" value="Treat" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
-        <td><input type="button" id="HypoNaBolusOption" value="Bolus LR" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypoNaMaintFluidOption" value="IV Drip LR" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-    </tr>
-
-    <tr>
-        <td>&nbsp;</td>
-        <td><input type="button" id="HypONaLasixOption" value="Furosemide" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaStopThiazidesOption" value="Stop Thiazides" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaExplainLasixOption" value="Explain Lasix" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-    </tr>
-
-    <tr>
-        <td>&nbsp;</td>
-        <td><input type="button" id="HypONaFreeWaterRestrictionOption" value="Water Restrict" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypoNaMaintFluidOption" value="IV Fluids" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypoNaAlbuminOption" value="IV Albumin" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaOralUreaOption" value="Urea Tabs" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="HypONaHTSOption" value="3% Saline" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaNeuroChecksOption" value="Neuro checks" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="HypONaSeizurePrecautionsOption" value="Seizure precautions" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaDDAVPClampOption" value="Desmopressin" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+    </tr>
+
+
+
+
+    <tr>
+        <td>&nbsp;</td>
+        <td><input type="button" id="HypONaStopThiazidesOption" value="Stop Thiazides" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaLasixOption" value="Furosemide" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaExplainLasixOption" value="Explain Lasix" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaNutritionOption" value="Nutrition" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HypONaFreeWaterRestrictionOption" value="Water Restrict" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     </table>
 
     <!-- HINT TEXT -->
     <div xID="CPHintText" style="display:None;">
+<p>Hyponatremia is an excess of free water, not a deficiency of sodium - the total body sodium is likely normal, but the kidneys are usually retaining too much free water which dilutes the blood and lowers sodium concentration.
+
+<p>A few general Points
 <ul>
-    <li>Usually give IV Furosemide when urine Osm is over 500
-    <li>A loop diuretic will wash out the interstitial gradient and so free water is not reabsorbed even when Aquaporins are open. As a result, a loop diuretic will waste free water (loop diuretic urine is approx 1/2 NS) and so will raise sodium concentration in blood. A Thiazide preserves interstitial gradient so aquaporins reabsorb free water, so Thiazides preserve free water reabsorption and lower sodium concentration.
-    <li>If cirrhotic, then just restrict fluids and diuretics - vaptans are contraindicated
-    <li>Free water clearance = (1 - (urine Osm / serum Osm)) x DailyUrineVolume
-    <li>ElectrolyteFreeWaterClearance = Urine Volume x (1 - ( ( UruneSodium + UrinePotassium ) / SerumSodium ))
-        <ul>
-        <li>If FreeWaterClearance over 0 then pt is losing free water and Na will rise
-        <li>If FreeWaterClearance below 0 then pt is retaining free water and Na will drop 
-        </ul>
+    <li>Free water clearance is 24hr-Urine-Volume * (1 - ((Urine-Na + Urine-K) / (Serum-Na)), but note there are several slightly different formulae. If Free water clearance is negative then the patient is retaining free water and serum Na concentration will drop, and if it is positive then the patient is wasting free water and serum Na concentration will rise.
+
+    <li>Urine Osm is a biomarker for ADH. When urine osm is high, the kidneys are usually retaining free water and there is an excess of ADH. This may be appropriate (in the case of hypovolemia) or inappropriate (in the case of SIADH). However, high urine osmolality may also be due to inappropriate solute wasting, such as hypo-aldosteronism.
+
+    <li>A loop diuretic will block Na/K/Cl reabsorption, so will wash out the interstitial gradient. As a result, free water is not reabsorbed even when Aquaporins are open, so the kidney wastes free water and serum Na concentrations rise. A Thiazide preserves interstitial gradient so aquaporins reabsorb free water, and this continues to dilute serum and lower the Na concentration level. Thus, Thiazides preserve free water reabsorption and continue the lower sodium. Usually give IV Furosemide when urine Osm is over 500.
+
+    <li>DDAVP and HTS clamp
+    <br>This increases sodium while limiting loss of free water
+    So, you just have to worry about the sodium you are adding (which you can control) not the free water loss in urine which you cannot control.
+    Desmopressin is administered at dose less than that for diabetes insipidus. Give Q8 or Q6 and give HTS to raise Sodium to target
+    <pre>
+    Na-Final = ((TBW-Initial * [Na-initial]) + Added-Na) / (TBW-Initial + Added-Water)
+    Where
+       TBW in L = 60% of weight in Kg
+       Total Serum Na = [Na] * TBW
+       3% Saline is 513mEq/L
+    Added-Na = 3%VolumeLiters/hr x #Hrs x 513
+    </pre>
+See <a href="https://www.richardsternsmd.com/calculator" target="_blank">HTS Calculator</a>
+
+    <li>If cirrhotic, vaptans are contraindicated because of liver toxicity
+
+    <li>Individuals with severe symptoms (e.g., confusion, coma, seizures) secondary to acute hyponatremia should be treated with a 100-mL bolus of 3% saline. If symptoms do not improve and the sodium remains low, an additional bolus can be given
 </ul>
+
     </div> <!-- xID="CPHintText" -->
 
 </div> <!-- xID="CPBody" -->
@@ -7948,6 +8010,7 @@ Pre-operative colonization with Staphylococcus aureus increases SSI risk. Screen
     <tr>
         <td><input type="button" value="Workup" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
         <td><input type="button" id="GISymptoms_CheckLactate_Option" value="Lactate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="GISymptoms_DLactateOption" value="D-Lactate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="GISymptoms_CheckLipase_Option" value="Lipase" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="GISymptoms_CheckCRP_Option" value="CRP" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="GISymptoms_CheckA1c_Option" value="A1c" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>

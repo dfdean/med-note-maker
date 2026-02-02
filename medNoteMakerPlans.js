@@ -1,6 +1,6 @@
 /////////////////////////////////////////////////////////////////////////////
 //
-// Copyright (c) 2013-2025 Dawson Dean
+// Copyright (c) 2013-2026 Dawson Dean
 //
 // Permission is hereby granted, free of charge, to any person obtaining a
 // copy of this software and associated documentation files (the "Software"),
@@ -23,11 +23,12 @@
 /////////////////////////////////////////////////////////////////////////////
 //
 // This file generates the plan for each medical problem.
-/////////////////////////////////////////////////////////////////////////////
+//
 // JSHint Directives
 /* globals MedNote_GetCPOptionValue, MedNote_StartNewPlanSection, MedNote_GetCPOptionBool, WriteCommentIfSelected, WriteListOfSelectedValues, 
     MedNote_GetCPOptionValue, MedNote_AddRelatedProblem, GetFloatInputForControlPanel, WriteComment, WriteActionIfSelected, 
     WriteListOfSelectedActions, LogEvent, WriteListOfSubActions */
+/////////////////////////////////////////////////////////////////////////////
 
 var g_BASELINE_SOFA_SCORE = 0;
 var g_CURRENT_SOFA_SCORE = 0;
@@ -80,6 +81,7 @@ var g_CapHeShe = "He";
 // 2022-9-22 - Fixed calculators
 // 2025-11-5 - Change Diagnosis to ACLD vs Cirrhosis, Add Coreg for varices
 //      Add diagnosis criteria for ACLD and for Decompensation
+// 2026-1-27 - Compute R-Factor
 ////////////////////////////////////////////////////////////////////////////////
 function 
 WriteCirrhosisPlan() {
@@ -192,6 +194,24 @@ WriteCirrhosisPlan() {
         //if (ChildPughStr) { WriteComment("Child-Pugh Class score = " + ChildPughStr);//        }
     } // if (MedNote_GetCPOptionBool("CirrhosisMELDOption")) {
  
+
+    if (MedNote_GetCPOptionBool("CirrhosisRFactorOption")) {
+        var currentALT = GetFloatInputForControlPanel(activeControlPanel, 'InputALT_CP');
+        var currentALP = GetFloatInputForControlPanel(activeControlPanel, 'InputALP_CP');
+        if ((currentALT > 0) && (currentALP > 0)) {
+            var rFactor = (currentALT / 40.0) / (currentALP / 120.0);
+            rFactor = Math.round(rFactor * 10) / 10;
+            scoreStr = "R-Factor = " + rFactor + " (ALT=" + currentALT + ", ALP=" + currentALP + ")";
+            WriteComment(scoreStr);
+            //SetStrOutputForControlPanel(activeControlPanel, 'MELD_CP', null, scoreStr);
+        } // if (MELDScore > 0) {
+        else {
+            WriteComment("R-Factor = xxx");
+        }
+    } // if (MedNote_GetCPOptionBool("CirrhosisRFactorOption"))
+
+
+    // Workup
     WriteActionIfSelected(activeControlPanel, "CirrhosisElastographyOption");
     WriteActionIfSelected(activeControlPanel, "CirrhosisBiopsyOption");
 
@@ -319,6 +339,7 @@ WriteParathyroidectomyPlan() {
 // 2020-4-17 - Updated
 // 2022-11-2 - Updated
 // 2023-11-14 - Combined workup labs into a single plan item
+// 2026-1-27 - Add AcidBaseCheckDLactateOption
 ////////////////////////////////////////////////////////////////////////////////
 function 
 WriteAcidBasePlan() { 
@@ -726,7 +747,8 @@ WriteAcidBasePlan() {
 
     ////////////////////////////////
     // General Workup
-    optionNameList = [ 'AcidBaseCheckVBGOption', 'AcidBaseUrinepHOption', 'AcidBaseCheckLactateOption',
+    optionNameList = [ 'AcidBaseCheckABGOption', 'AcidBaseCheckVBGOption', 'AcidBaseUrinepHOption', 
+                            'AcidBaseCheckLactateOption', 'AcidBaseCheckDLactateOption', 
                             'AcidBaseCheckCKOption',  'AcidBaseCheckUrineLytesOption', 'AcidBaseCheckAldoReninOption',
                             'AcidBaseCheckUClOption']; 
     WriteListOfSelectedActions(activeControlPanel, "Check ", optionNameList);
@@ -4119,8 +4141,9 @@ WritePancreatitisPlan() {
 //
 // [WriteGISymptomsPlan]
 //
-// Created 2022-6-14
-// Updated 2022-11-3
+// 2022-6-14 - Created
+// 2022-11-3 - Updated
+// 2026-1-27 - Add GISymptoms_DLactateOption
 ////////////////////////////////////////////////////////////////////////////////
 function 
 WriteGISymptomsPlan() {
@@ -4154,7 +4177,7 @@ WriteGISymptomsPlan() {
     ///////////////////////////
     //Workup
     ///////////////////////////
-    optionNameList = [ "GISymptoms_CheckLactate_Option", "GISymptoms_CheckLipase_Option", "GISymptoms_CheckCRP_Option", 
+    optionNameList = [ "GISymptoms_DLactateOption", "GISymptoms_CheckLactate_Option", "GISymptoms_CheckLipase_Option", "GISymptoms_CheckCRP_Option", 
                             "GISymptoms_CheckA1c_Option", "GISymptoms_CheckAcuteHep_Option", "GISymptoms_CheckApap_Option", 
                             "GISymptoms_CheckAsa_Option", "GISymptoms_CheckHCG_Option", "GISymptoms_CheckCMV_Option", 
                             "GISymptoms_CheckTTG_Option", "GISymptoms_CheckGliadin_Option", "GISymptoms_CheckEndomysial_Option",
@@ -5626,6 +5649,8 @@ WriteChestPainPlan() {
 // 2020-7-30 - Updated
 // 2022-10-30 - Updated
 // 2023-11-14 - Combined workup labs into a single task
+// 2026-1-28 - Add Neuro symptoms, Volume status and resigned ADH and Aldo Status to
+//  be both a statement followed by evidence.
 ////////////////////////////////////////////////////////////////////////////////
 function 
 WriteHyponatremiaPlan() {
@@ -5639,6 +5664,7 @@ WriteHyponatremiaPlan() {
     var urineLyteConcentration;
     var fractionOfUrineThatIsIsoOsmolar;
     var fractionOfUrineThatIsIsPureWater;
+    var optionNameList = [];
 
     ///////////////////
     // Start the plan section
@@ -5650,7 +5676,7 @@ WriteHyponatremiaPlan() {
             planStr = modifierStr;
         }
     }
-    if (PrintSingleLinePlanAtEnd('HyponatremiaPlan', planStr, "Monitor and fluid restriction")) {
+    if (PrintSingleLinePlanAtEnd('HyponatremiaPlan', planStr, "Monitor")) {
         return;
     }
     activeControlPanel = MedNote_StartNewPlanSection(planStr, "HyponatremiaPlan");
@@ -5658,11 +5684,11 @@ WriteHyponatremiaPlan() {
         LogEvent("WriteHyponatremiaPlan. activeControlPanel is null");
         return;
     }
-
     planStr = MedNote_GetCPOptionValue("HypONaSIADHModifierOption");
     if ((planStr != null) && (planStr != "")) {
         MedNote_AddRelatedProblem(planStr);
     }
+    WriteCommentIfSelected(activeControlPanel, 'HypONaExplainOption');
 
     ///////////////////
     // Read Inputs and do Calculations
@@ -5679,7 +5705,6 @@ WriteHyponatremiaPlan() {
             currentSOsm = -1;
         }
     }
-
     // Adjust Na for Glucose
     if ((currentNa > 0) && (currentGlc > 0)) {
         adjustedNa = currentNa + (2.4 * ((currentGlc - 100) / 100));
@@ -5687,8 +5712,6 @@ WriteHyponatremiaPlan() {
         adjustedNa = Math.round(adjustedNa);
         SetStrOutputForControlPanel(activeControlPanel, 'ResultAdjustedNa_CP', null, 'Adjusted Glc = ' + adjustedNa);
     }
-
-
     // Electrolyte-Free Water Clearance
     // See Minhtri K. Nguyen and Ira Kurtz, 
     // "Derivation of a new formula for calculating urinary electrolyte-free water clearance based on the Edelman equation"
@@ -5738,8 +5761,6 @@ WriteHyponatremiaPlan() {
                 + ", given Glc=" + GetStrInputForControlPanel(activeControlPanel, 'InputGlucose_CP') 
                 + " (increase Na by 2.4 for each 100mmol Glc over 100)");  
     }
-    WriteCommentIfSelected(activeControlPanel, 'HypONaNeuroSxOption');
-    WriteCommentIfSelected(activeControlPanel, 'HypONaExplainOption');
     planStr = MedNote_GetCPOptionValue("HypONaShowSOsmOption");
     if ((planStr != null) && (planStr != "")) {
         if ((currentSOsmStr != null) && (currentSOsmStr != "")) {
@@ -5749,36 +5770,117 @@ WriteHyponatremiaPlan() {
     }
 
 
+    //xxxxxx
     ///////////////////
-    // ADH Status
-    WriteCommentIfSelected(activeControlPanel, 'HypONaHighADHOption');
-    planStr = MedNote_GetCPOptionValue("HypONaShowUOsmOption");
+    // Neuro Status
+    planStr = MedNote_GetCPOptionValue("HypONaNeuroSxOption");
     if ((planStr != null) && (planStr != "")) {
-        if (currentUOsm > 0) {
-            planStr += currentUOsm;
+        var optionNameList = [ "HypONaHASxOption", "HypONaConfusionSxOption", "HypONaSeizuresSxOption" ];    
+        suffixStr = GetListOfSelectedValues(activeControlPanel, optionNameList);
+        if ((suffixStr != null) && (suffixStr != "")) {
+            planStr = planStr + ": " + suffixStr
         }
         WriteComment(planStr);
     }
-    WriteCommentIfSelected(activeControlPanel, 'HypONaExplainHighUOsmOption');
-    planStr = MedNote_GetCPOptionValue("HypONaShowFreeWaterClearanceOption");
+
+    ///////////////////
+    // ADH Status
+    planStr = MedNote_GetCPOptionValue("HypONaHighADHOption");
     if ((planStr != null) && (planStr != "")) {
-        if (estimatedFreeWaterClearancePercent > 0) {
-            planStr += estimatedFreeWaterClearancePercent + "% free water";
-        } else {
-            planStr += "xxxx % free water";
+        suffixStr = "";
+        var singleValStr = MedNote_GetCPOptionValue("HypONaShowUClOption");
+        if ((singleValStr != null) && (singleValStr != "")) {
+            if (suffixStr != "") {
+                suffixStr = suffixStr + ", ";
+            }
+            suffixStr += singleValStr;
+        }
+        singleValStr = MedNote_GetCPOptionValue("HypONaShowUOsmOption");
+        if ((singleValStr != null) && (singleValStr != "")) {
+            if (suffixStr != "") {
+                suffixStr = suffixStr + ", ";
+            }
+            suffixStr += singleValStr;
+        }
+        singleValStr = MedNote_GetCPOptionValue("HypONaShowFreeWaterClearanceOption");
+        if ((singleValStr != null) && (singleValStr != "")) {
+            if (suffixStr != "") {
+                suffixStr = suffixStr + ", ";
+            }
+            suffixStr += singleValStr;
+            if (estimatedFreeWaterClearancePercent > 0) {
+                suffixStr = suffixStr + "(" + estimatedFreeWaterClearancePercent + "% free water)";
+            }
+        }
+
+        if (suffixStr != "") {
+            planStr = planStr + ": " + suffixStr;
         }
         WriteComment(planStr);
     }
     WriteCommentIfSelected(activeControlPanel, 'HypONaExplainFreeWaterClearanceOption');
-
+    WriteCommentIfSelected(activeControlPanel, 'HypONaExplainHighUOsmOption');
 
     ///////////////////
-    // ADH Status
-    WriteCommentIfSelected(activeControlPanel, 'HypONaAldoStatusOption');
+    // Aldo Status
+    planStr = MedNote_GetCPOptionValue("HypONaAldoStatusOption");
+    if ((planStr != null) && (planStr != "")) {
+        suffixStr = "";
+        singleValStr = MedNote_GetCPOptionValue("HypONaShowUNaOption");
+        if ((singleValStr != null) && (singleValStr != "")) {
+            if (suffixStr != "") {
+                suffixStr = suffixStr + ", ";
+            }
+            suffixStr += singleValStr;
+            if (currentUrineNa > 0) {
+                suffixStr = suffixStr + "(" + currentUrineNa + ")";
+            }
+        }
+        singleValStr = MedNote_GetCPOptionValue("HypONaShowUKOption");
+        if ((singleValStr != null) && (singleValStr != "")) {
+            if (suffixStr != "") {
+                suffixStr = suffixStr + ", ";
+            }
+            suffixStr += singleValStr;
+            if (currentUrineNa > 0) {
+                suffixStr = suffixStr + "(" + currentUrineK + ")";
+            }
+        }
+        // And just pick up the rest since they do not need variable values appended to the string
+        optionNameList = [ "HypONaResultofNaChallengeOption", "HypONaLowKStatusOption", "HypONaShowBicarbOption" ];    
+        singleValStr = GetListOfSelectedValues(activeControlPanel, optionNameList);
+        if ((singleValStr != null) && (singleValStr != "")) {
+            if (suffixStr != "") {
+                suffixStr = suffixStr + ", ";
+            }
+            suffixStr += singleValStr;
+        }
+
+        if (suffixStr != "") {
+            planStr = planStr + ": " + suffixStr;
+        }
+        WriteComment(planStr);
+    }
     WriteCommentIfSelected(activeControlPanel, 'HypONaExplainAldoOption');
-    var optionNameList = [ "HypONaResultofNaChallengeOption", "HypONaShowUNaOption", "HypONaShowUKOption", 
-                        "HypONaShowUrateOption", "HypONaShowBicarbOption" ]; // HypONaShowPhysExamOption    
-    WriteListOfSelectedValues(activeControlPanel, "Evidence of high Aldo levels include: ", false, "", optionNameList, "");
+
+    ///////////////////
+    // Volume Status
+    planStr = MedNote_GetCPOptionValue("HypONaHypovolemicStatusOption");
+    if ((planStr != null) && (planStr != "")) {
+        optionNameList = [ "HypONaTachycardicStatusOption", "HypONaNormalBPStatusOption", "HypONaJVDStatusOption",
+                           "HypONaRalesStatusOption", "HypONaEdemaStatusOption", 
+                           "HypONaPoorPOStatusOption", "HypONaDiureticChangeStatusOption", "HypONaGILossStatusOption" ];
+        suffixStr = GetListOfSelectedValues(activeControlPanel, optionNameList);
+        if (suffixStr != "") {
+            planStr = planStr + ": " + suffixStr;
+        }
+        WriteComment(planStr);
+    }
+
+    ///////////////////
+    // Hyponatremia Meds
+    optionNameList = [ "HypONaThiazideOption", "HypONaTMPSMXOption" ];
+    WriteListOfSelectedValues(activeControlPanel, "The patient has medications associated with Hyponatremia including: ", false, "", optionNameList, "");
 
     ///////////////////
     // SIADH Triggers
@@ -5800,10 +5902,11 @@ WriteHyponatremiaPlan() {
 
     ///////////////////
     // Causes
-    optionNameList = [ "HypONaCirrhosisOption", "HypONaVolumeDepletionOption", "HypONaHighIntakeOption", "HypONaSIADHOption", 
-                            "HypONaHypoVolemiaOption", "HypONaHypotensionOption",  "HypONaOverDiuresisOption", 
-                            "HypONaCHFOption", "HypONaMalnutritionOption", "HypONaAdrenalOption"];
-    WriteListOfSelectedValues(activeControlPanel, "Possible causes of the hyponatremia include: ", false, "", optionNameList, "");
+    optionNameList = [ "HypONaMedicationOption", "HypONaCirrhosisOption", "HypONaHypoVolemiaOption", "HypONaHighIntakeOption", 
+                        "HypONaSIADHOption", "HypONaOverDiuresisOption", "HypONaCHFOption", "HypONaMalnutritionOption", 
+                        "HypONaAdrenalOption"];
+    WriteListOfSelectedValues(activeControlPanel, "Possible causes of hyponatremia include: ", false, "", optionNameList, "");
+
 
     ///////////////////
     // Target and  OverCorrect
@@ -5812,29 +5915,33 @@ WriteHyponatremiaPlan() {
     ///////////////////
     // Workup
     WriteActionIfSelected(activeControlPanel, 'HypONaCheckNaQ6hOption');
-    optionNameList = [ 'HypONaCheckUOsmOption', 'HypONaCheckULytesOption', 'HypONaCheckTSHOption',
-                            'HypONaCheckSOsmOption',  'HypONaCheckUrateOption', 'HypONaCheckLipidsOption',
-                            'HypONaAMcortisolOption']; 
+    WriteActionIfSelected(activeControlPanel, 'HypONaNeuroChecksOption');
+    WriteActionIfSelected(activeControlPanel, 'HypONaSeizurePrecautionsOption');
+
+    optionNameList = [ 'HypONaCheckUOsmOption', 'HypONaCheckULytesOption', 
+                            'HypONaCheckSOsmOption', 'HypONaCheckTSHOption',
+                            'HypONaAMcortisolOption', 'HypONaAldoReninOption',
+                            'HypONaCheckLipidsOption' ]; 
     WriteListOfSelectedActions(activeControlPanel, "Check ", optionNameList);
 
     ///////////////////
     // Treat
-    WriteActionIfSelected(activeControlPanel, 'HypoNaBolusOption');
     WriteActionIfSelected(activeControlPanel, 'HypoNaMaintFluidOption');
+    WriteActionIfSelected(activeControlPanel, 'HypoNaAlbuminOption');
+    WriteActionIfSelected(activeControlPanel, 'HypONaOralUreaOption');
+    WriteActionIfSelected(activeControlPanel, 'HypONaHTSOption');
+    WriteActionIfSelected(activeControlPanel, 'HypONaDDAVPClampOption');
 
     WriteActionIfSelected(activeControlPanel, 'HypONaFreeWaterRestrictionOption');
     WriteActionIfSelected(activeControlPanel, 'HypONaLasixOption');
     WriteActionIfSelected(activeControlPanel, 'HypONaStopThiazidesOption');
     WriteActionIfSelected(activeControlPanel, 'HypONaExplainLasixOption');
-    WriteActionIfSelected(activeControlPanel, 'HypONaHTSOption');
+    WriteActionIfSelected(activeControlPanel, 'HypONaNutritionOption');
 
     ///////////////////
     // Overcorrection
     WriteActionIfSelected(activeControlPanel, 'HypONaD5WOption');
     WriteActionIfSelected(activeControlPanel, 'HypONaDDAVPOption');
-
-    WriteActionIfSelected(activeControlPanel, 'HypONaNeuroChecksOption');
-    WriteActionIfSelected(activeControlPanel, 'HypONaSeizurePrecautionsOption');
 } // WriteHyponatremiaPlan
 
 
