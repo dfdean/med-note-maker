@@ -25,6 +25,7 @@
 // This file generates the plan for each medical problem.
 //
 // JSHint Directives
+// ------------------
 /* globals MedNote_GetCPOptionValue, MedNote_StartNewPlanSection, MedNote_GetCPOptionBool, WriteCommentIfSelected, WriteListOfSelectedValues, 
     MedNote_GetCPOptionValue, MedNote_AddRelatedProblem, GetFloatInputForControlPanel, WriteComment, WriteActionIfSelected, 
     WriteListOfSelectedActions, LogEvent, WriteListOfSubActions */
@@ -1704,6 +1705,7 @@ WriteCOPDPlan() {
         LogEvent("WriteCOPDPlan. activeControlPanel is null");
         return;
     }
+
     MedNote_AddRelatedProblemIfSelected(activeControlPanel, "COPDExacerbationOption");
     MedNote_AddRelatedProblemIfSelected(activeControlPanel, "COPDRespFailureModifier");
 
@@ -1862,7 +1864,6 @@ WriteCOPDPlan() {
 
     // Oxygen
     WriteActionIfSelected(activeControlPanel, "COPDGiveO2Option");
-    WriteActionIfSelected(activeControlPanel, "");
 
     // On Discharge
     optionNameList = [ 'COPDSmokingCessation', 'COPDLowDoseCTChestOption', 
@@ -1981,12 +1982,7 @@ WriteHemodialysisPlan() {
 //
 // [WriteDKAPlan]
 //
-// http://care.diabetesjournals.org/content/27/suppl_1/s94
-// http://care.diabetesjournals.org/content/32/7/1335
-// https://www.ncbi.nlm.nih.gov/books/NBK279052/
-// https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5375966/
-// http://www.thelancet.com/journals/landia/article/PIIS2213-8587(17)30093-1/fulltext
-// https://www.uptodate.com/contents/diabetic-ketoacidosis-and-hyperosmolar-hyperglycemic-state-in-adults-treatment
+// 2026-6-3 - Added the new ADA Guidelines for DKA
 ////////////////////////////////////////////////////////////////////////////////
 function 
 WriteDKAPlan() {
@@ -2005,11 +2001,120 @@ WriteDKAPlan() {
         LogEvent("WriteHemodialysisPlan. activeControlPanel is null");
         return;
     }
+    WriteCommentIfSelected(activeControlPanel, "DKASeverityModifierOption");
+
+
+    ////////////////////////////////////////////////////////////
+    // DKA Criteria
+    var possibleDKA = "";
+    var excludedDKA = "";
+    var fMeetsDKA = true;
+    var pHCriteria = false;
+    var bicarbCriteria = false;
+    toggleState = MedNote_GetCPOptionToggleState("DKACriteriaGlucoseOption");
+    if ((toggleState == 0) || (toggleState == 1)) {
+        possibleDKA = AddItemToCauseList(activeControlPanel, "DKACriteriaGlucoseOption", possibleDKA);
+    } else if (toggleState > 0) {
+        excludedDKA = AddItemToCauseList(activeControlPanel, "DKACriteriaGlucoseOption", excludedDKA);
+        fMeetsDKA = false;
+    } else {
+        fMeetsDKA = false;
+    }
+    toggleState = MedNote_GetCPOptionToggleState("DKACriteriaBetaHydroxyButyrateOption");
+    if (toggleState == 0) {
+        possibleDKA = AddItemToCauseList(activeControlPanel, "DKACriteriaBetaHydroxyButyrateOption", possibleDKA);
+    } else if (toggleState > 0) {
+        excludedDKA = AddItemToCauseList(activeControlPanel, "DKACriteriaBetaHydroxyButyrateOption", excludedDKA);
+        fMeetsDKA = false;
+    } else {
+        fMeetsDKA = false;
+    }
+    toggleState = MedNote_GetCPOptionToggleState("DKACriteriaPHOption");
+    if (toggleState == 0) {
+        possibleDKA = AddItemToCauseList(activeControlPanel, "DKACriteriaPHOption", possibleDKA);
+        pHCriteria = true;
+    } else if (toggleState > 0) {
+        excludedDKA = AddItemToCauseList(activeControlPanel, "DKACriteriaPHOption", excludedDKA);
+        fMeetsDKA = false;
+    }
+    toggleState = MedNote_GetCPOptionToggleState("DKABicarbOption");
+    if (toggleState == 0) {
+        possibleDKA = AddItemToCauseList(activeControlPanel, "DKABicarbOption", possibleDKA);
+        bicarbCriteria = true;
+    } else if (toggleState > 0) {
+        excludedDKA = AddItemToCauseList(activeControlPanel, "DKABicarbOption", excludedDKA);
+    }
+    if ((!pHCriteria) && (!bicarbCriteria)) {
+        fMeetsDKA = false;
+    }
+    if (fMeetsDKA) {
+        WriteComment("The patient meets criteria for DKA: " + possibleDKA);
+    } else if (excludedDKA != "") {
+        WriteComment("Findings that are inconsistent with DKA include: " + excludedDKA);
+    }
+
+
+
+    ////////////////////////////////////////////////////////////
+    // HHS Criteria
+    var possibleHHS = "";
+    var excludedHHS = "";
+    var fMeetsHHS = true;
+    pHCriteria = false;
+    bicarbCriteria = false;
+    toggleState = MedNote_GetCPOptionToggleState("HHSCriteriaGlucoseOption");
+    if (toggleState == 0) {
+        possibleHHS = AddItemToCauseList(activeControlPanel, "HHSCriteriaGlucoseOption", possibleHHS);
+    } else if (toggleState > 0) {
+        excludedHHS = AddItemToCauseList(activeControlPanel, "HHSCriteriaGlucoseOption", excludedHHS);
+        fMeetsHHS = false;
+    } else {
+        fMeetsHHS = false;
+    }
+    toggleState = MedNote_GetCPOptionToggleState("HHSCriteriaSerumOsmOption");
+    if (toggleState == 0) {
+        possibleHHS = AddItemToCauseList(activeControlPanel, "HHSCriteriaSerumOsmOption", possibleHHS);
+    } else if (toggleState > 0) {
+        excludedHHS = AddItemToCauseList(activeControlPanel, "HHSCriteriaSerumOsmOption", excludedHHS);
+        fMeetsHHS = false;
+    } else {
+        fMeetsHHS = false;
+    }
+    toggleState = MedNote_GetCPOptionToggleState("HHSCriteriaBOHButyrateLowOption");
+    if (toggleState == 0) {
+        possibleHHS = AddItemToCauseList(activeControlPanel, "HHSCriteriaBOHButyrateLowOption", possibleHHS);
+        pHCriteria = true;
+    } else if (toggleState > 0) {
+        excludedHHS = AddItemToCauseList(activeControlPanel, "HHSCriteriaBOHButyrateLowOption", excludedHHS);
+        fMeetsHHS = false;
+    }
+    toggleState = MedNote_GetCPOptionToggleState("HHSCriteriaPHOption");
+    if (toggleState == 0) {
+        possibleHHS = AddItemToCauseList(activeControlPanel, "HHSCriteriaPHOption", possibleHHS);
+        pHCriteria = true;
+    } else if (toggleState > 0) {
+        excludedHHS = AddItemToCauseList(activeControlPanel, "HHSCriteriaPHOption", excludedHHS);
+        fMeetsHHS = false;
+    }
+    toggleState = MedNote_GetCPOptionToggleState("HHSCriteriaBicarbOption");
+    if (toggleState == 0) {
+        possibleHHS = AddItemToCauseList(activeControlPanel, "HHSCriteriaBicarbOption", possibleHHS);
+        bicarbCriteria = true;
+    } else if (toggleState > 0) {
+        excludedHHS = AddItemToCauseList(activeControlPanel, "HHSCriteriaBicarbOption", excludedHHS);
+    }
+    if ((!pHCriteria) && (!bicarbCriteria)) {
+        fMeetsHHS = false;
+    }
+    if (fMeetsHHS) {
+        WriteComment("The patient meets criteria for HHS: " + possibleHHS);
+    } else if (excludedHHS != "") {
+        WriteComment("Findings that are inconsistent with HHS include: " + excludedHHS);
+    }
 
     //////////////////////
     // Admission Stats
-    WriteCommentIfSelected(activeControlPanel, "DKASeverityModifierOption");
-    var optionNameList = [ "DKAShowBicarbOption", "DKAShowAnionGapOption", "DKAShowBloodGasOption", "DKAShowKetonesOption", "DKAShowBetaHydroxyOption", "DKAShowGlucoseOption"];
+    var optionNameList = [ "DKAShowBicarbOption", "DKAShowBetaHydroxyOption", "DKAShowBloodGasOption", "DKAShowGlucoseOption"];
     WriteListOfSelectedValues(activeControlPanel, "On admission ", false, "", optionNameList, "");
 
     ///////////////////////////
@@ -2020,50 +2125,36 @@ WriteDKAPlan() {
     optionNameList = [ "DKAShowCausesOption"];
     WriteListOfSelectedValues(activeControlPanel, "The likely causes of this episode include ", false, "", optionNameList, "");
 
-    WriteActionIfSelected(activeControlPanel, "DKAWorkupGetA1cOption");
-    WriteActionIfSelected(activeControlPanel, "DKAWorkupGetLactateOption");
+    //////////////////////
+    // Workup
+    var actionNameList = [ "DKAWorkupGetLactateOption", "DKAWorkupGetA1cOption", "DKAWorkupGetBOHButyrateOption", "DKAWorkupCheckInfectionOption", "DKAWorkupCheckEtOHOption"];
+    WriteListOfSubActions("Workup", actionNameList);
 
     //////////////////////
     // Fluids
-    WriteActionIfSelected(activeControlPanel, "DKAFluidBolusOption");
-    WriteActionIfSelected(activeControlPanel, "DKAFluidRateOption");
-    WriteActionIfSelected(activeControlPanel, "DKAHalfNSFluidRateOption");
-    WriteActionIfSelected(activeControlPanel, "DKAD5HalfNSFluidRateOption");
+    var actionNameList = [ "DKAFluidBolusOption", "DKAFluidRateOption", "DKAD5NSFluidRateOption"];
+    WriteListOfSubActions("Fluids", actionNameList);
 
     //////////////////////
     // Insulin Drip
-    WriteActionIfSelected(activeControlPanel, "DKAInsulinDripBolusOption");
-    WriteActionIfSelected(activeControlPanel, "DKAInsulinDripOption");
-    WriteActionIfSelected(activeControlPanel, "DKAInsulinDripHoldParamsOption");
-    WriteActionIfSelected(activeControlPanel, "DKAInsulinDripExpectGlcOption");
+    var actionNameList = [ "DKAReplaceKBeforeInsulinOption", "DKAInsulinDripBolusOption", "DKAInsulinDripOption", "DKAInsulinDripExpectGlcOption"];
+    WriteListOfSubActions("IV Insulin", actionNameList);
 
     //////////////////////
-    // Transition to Subcu Insulin
-    WriteActionIfSelected(activeControlPanel, "DKAInsulinDripCriteriaOption");
-    WriteActionIfSelected(activeControlPanel, "DKAInsulinDripStopDripTimeOption");
-
-    /////////////////////
     // Subcu Insulin
-    WriteActionIfSelected(activeControlPanel, "DKASubcuInsulinStartHomeOption");
-    WriteActionIfSelected(activeControlPanel, "DKASubcuInsulinNewRegimenOption");
-    WriteActionIfSelected(activeControlPanel, "DKASlidingScaleInsulinOption");
+    WriteActionIfSelected(activeControlPanel, "DKAInsulinDripCriteriaOption");
+    var actionNameList = [ "DKASubcuInsulinStartHomeOption", "DKASubcuInsulinNewRegimenOption", "DKASlidingScaleInsulinOption"];
+    WriteListOfSubActions("Subcu Insulin", actionNameList);
 
     //////////////////////
     // Electrolytes
-    WriteActionIfSelected(activeControlPanel, "DKAGetLabsOption");
-    WriteActionIfSelected(activeControlPanel, "DKAPRNBicarbOption");
-    WriteActionIfSelected(activeControlPanel, "DKAPRNKOption");
-    WriteActionIfSelected(activeControlPanel, "DKAPRNPhosOption");
+    var actionNameList = [ "DKAGetLabsOption", "DKAPRNKOption"];
+    WriteListOfSubActions("Electrolytes", actionNameList);
 
     ///////////////////////////
     // Followup
-    WriteActionIfSelected(activeControlPanel, "DKADMEducationOption");
-    WriteActionIfSelected(activeControlPanel, "DKANutritionEducationOption");
-    WriteActionIfSelected(activeControlPanel, "DKAFollowupOphthoOption");
-    WriteActionIfSelected(activeControlPanel, "DKAFollowupPodiatryOption");
-    WriteActionIfSelected(activeControlPanel, "DKAFollowupEndocrineOption");
-
-    //WriteAction("While Potassium is below 5.3, give 20 mEQ KCl with each liter of IV fluid");
+    var actionNameList = [ "DKADMEducationOption", "DKANutritionEducationOption", "DKAFollowupOphthoOption", "DKAFollowupPodiatryOption", "DKAFollowupEndocrineOption"];
+    WriteListOfSubActions("Follow-up", actionNameList);
 } // WriteDKAPlan
 
 
