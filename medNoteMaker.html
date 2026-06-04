@@ -4527,17 +4527,28 @@ Lung disease with normal DLCO is like a crumpled up paper sac. The surface area 
     <table border="0" style="border-spacing:0.1em; padding:10px;">
 
     <tr>
-        <td><input type="button" value="Admission Labs" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
-        <td><input type="button" id="DKAShowBicarbOption" value="Bicarb" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="DKAShowAnionGapOption" value="Anion Gap" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="DKAShowBloodGasOption" value="ABG" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" value="DKA Criteria" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
+        <td><input type="button" id="DKACriteriaGlucoseOption" value="Glc over 200" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="DKACriteriaBetaHydroxyButyrateOption" value="BOHButyrate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="DKACriteriaPHOption" value="pH Below 7.3" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="DKABicarbOption" value="Bicarb below 18" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
-        <td></td>
-        <td><input type="button" id="DKAShowKetonesOption" value="U Ketones" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="DKAShowBetaHydroxyOption" value="BetaOHButy" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" value="HHS Criteria" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
+        <td><input type="button" id="HHSCriteriaGlucoseOption" value="Glc over 600" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HHSCriteriaSerumOsmOption" value="SOsm over 320" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HHSCriteriaBOHButyrateLowOption" value="BOHButyrate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HHSCriteriaPHOption" value="pH over 7.3" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="HHSCriteriaBicarbOption" value="Bicarb over 15" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+    </tr>
+
+    <tr>
+        <td><input type="button" value="Admission Labs" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
+        <td><input type="button" id="DKAShowBicarbOption" value="Bicarb" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="DKAShowBetaHydroxyOption" value="BetaOHBut" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="DKAShowGlucoseOption" value="Glucose" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="DKAShowBloodGasOption" value="ABG" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
@@ -4549,31 +4560,32 @@ Lung disease with normal DLCO is like a crumpled up paper sac. The surface area 
     </tr>
 
     <tr>
-        <td></td>
-        <td><input type="button" id="DKAWorkupGetA1cOption" value="Get A1c" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" value="Workup" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
         <td><input type="button" id="DKAWorkupGetLactateOption" value="Get Lactate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="DKAWorkupGetA1cOption" value="Get A1c" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="DKAWorkupGetBOHButyrateOption" value="Get BOHButyrate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="DKAWorkupCheckInfectionOption" value="Check Infection" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="DKAWorkupCheckEtOHOption" value="Check EtOH" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
         <td><input type="button" value="IV Fluids" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
         <td><input type="button" id="DKAFluidBolusOption" value="1L NS" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="DKAFluidRateOption" value="NS Rate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="DKAHalfNSFluidRateOption" value="1/2NS rate" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="DKAD5HalfNSFluidRateOption" value="D5W 1/2NS" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
+        <td><input type="button" id="DKAD5NSFluidRateOption" value="D5-NS" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
         <td><input type="button" value="Insulin Drip" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
+        <td><input type="button" id="DKAReplaceKBeforeInsulinOption" value="K Before Insulin" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="DKAInsulinDripBolusOption" value="Insulin Bolus" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="DKAInsulinDripOption" value="Insulin Drip" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="DKAInsulinDripHoldParamsOption" value="Hold Params" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="DKAInsulinDripExpectGlcOption" value="Expect Glc" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
         <td><input type="button" value="Insulin Transition" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
         <td><input type="button" id="DKAInsulinDripCriteriaOption" value="Criteria" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="DKAInsulinDripStopDripTimeOption" value="Stop Drip Time" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
@@ -4586,9 +4598,7 @@ Lung disease with normal DLCO is like a crumpled up paper sac. The surface area 
     <tr>
         <td><input type="button" value="Electrolytes" class="CPGroupOnStyle" onclick="MedNote_OnCPGroupButton(this)" ></td>
         <td><input type="button" id="DKAGetLabsOption" value="Q4h Labs" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="DKAPRNBicarbOption" value="PRN Bicarb" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
         <td><input type="button" id="DKAPRNKOption" value="PRN K" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
-        <td><input type="button" id="DKAPRNPhosOption" value="PRN Phos" class="CPOptionDisabledStyle" onclick="MedNote_OnCPOptionButton(this)" ></td>
     </tr>
 
     <tr>
@@ -4604,12 +4614,82 @@ Lung disease with normal DLCO is like a crumpled up paper sac. The surface area 
 
     <!-- HINT TEXT -->
     <div xID="CPHintText" style="display:None;">
+<h3>Diabetic Ketoacidosis (DKA) and Hyperglycemic hyperosmolar state (HHS)</h3>
+
+<p>
+References:
 <ul>
-    <li>Note that HHS may have small urine and serum ketones, those alone do not define DKA
-    <li>DKA should have Glucose over 250, ABG pH below 7.3, serum bicarb below 18, urine and serum ketones and anion gap over 10.
-    <li>See <br><a href="http://care.diabetesjournals.org/content/27/suppl_1/s94" target="_blank">http://care.diabetesjournals.org/content/27/suppl_1/s94</a>
-    <li>See also <br><a href="http://care.diabetesjournals.org/content/32/7/1335" target="_blank">http://care.diabetesjournals.org/content/32/7/1335</a>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/39977638/" target="_blank">Umpierrez, G.E., Davis, G.M., ElSayed, N.A., Fadini, G.P., Galindo, R.J., Hirsch, I.B., Klonoff, D.C., McCoy, R.G., Misra, S., Gabbay, R.A. and Bannuru, R.R., 2024. Hyperglycemic crises in adults with diabetes: a consensus report. Diabetes care, 47(8), pp.1257-1275.</a>
 </ul>
+
+<p>DKA Diagnostic Criteria:
+<ul>
+    <li>Glc > 200 OR history of Diabetes
+    <li>AND Beta-Hydroxybutyrate > 3.0
+    <li>AND pH < 7.3 OR serum bicarb < 18mmol/L
+</ul>
+
+<p>HHS Diagnostic Criteria:
+<ul>
+    <li>Glc > 600
+    <li>AND Serum Osm > 320 (2x[Na(mmol/L)] + Glucose(mmol/L) + Urea(mmol/L)
+    <li>AND Beta-Hydroxybutyrate < 3.0
+    <li>AND pH > 7.3 or bicarb > 15
+</ul>
+
+<p>
+Main difference between DKA and HHS is degree of insulin insufficiency. In DKA, there is not enough insulin to suppress glucagon and so inhibit gluconeogenesis. In HHS, there is enough insulin to suppress glucagon but not enough to control hyperglycemia. In both cases, there is an osmotic diuresis, volume depletion and hemoconcentration. Also in both cases, hyperglycemia alone is inflammatory and leads to high CRP, TNF, IL1, IL6 despite no infection
+
+<p>DKA Severity
+<ul>
+<li>Mild: (Floor) Beta-Hydroxybutyrate over 3.0 OR pH 7.25-7.3 OR bicarb 15-18
+<li>Moderate: (Progressive) Beta-Hydroxybutyrate 3.0-6.0 OR pH 7.0-7.25 OR bicarb 10-15
+<li>Severe: (ICU) Beta-Hydroxybutyrate over 6.0 OR pH below 7.0 OR bicarb below 10
+</ul>
+
+
+<p>
+The anion gap should not be used as a criterion, for either diagnosis or resolution of DKA. There may be mixed acid-base disorders,
+including compensatory respiratory alkalosis, so pH and anion gap which may both give false negatives. 
+Similarly, B-hydroxybutyrate is converted into acetoacetate as acidosis resolves, so urine ketone is not a criterion of DKA resolution.
+
+<p>Fluids
+<ul>
+    <li>500-1000mL/hr for first 2-4hrs. Or bolus 1L each of first 2 hours
+    <li>Start with NS, When Glc < 250, change to D5-NS
+</ul>
+
+<p>Insulin
+<ul>
+    <li>In DKA: 0.1U/kgbolus then 0.1U/kg/hr. When Glc < 250, change to 0.05U/kg/hr
+    <li>In HHS: 0.05U/kg/hr
+    <li>In HHS, glucose should drop AT MOST 90-120mg/dL each hour to prevent cerebral edema. Also, Na should drop less than 10 mmol/L in first 24hrs. Note, lowering Glc may cause Na to rise. Do NOT give hypotonic fluids unless Osmolality is not decreasing.
+</ul>
+
+<p>Resolution of DKA
+<ul>
+    <li>Plasma beta-OH-Butyrate below 0.6 mmol/L and venous pH over 7.3 or bicarbonate over 18 mmol/L. Ideally, glucose is <200 mg/dL (11.1 mmol/L).
+</ul>
+
+<p>Q4h serum labs:
+    <ul>
+    <li>Beta-Hydroxybutyrate
+    <li>Creatinine
+    <li>VBG
+    <li>Phos, Mg
+    </ul>
+
+<p>To switch from Insulin drip to subcu in new diagnosed patients, start 0.15-0.3 units/kg of basal
+
+<p>
+It is not unreasonable to use oral agents inpatient. The DKA guidelines say that Non-insulin agents may be considered 
+for use with insulin in T2D or ketosis-prone T2D during hospitalization or at discharge.
+
+<p>
+Common Triggers for DKA: Infection, Lacking meds, EtOH or drugs, CVA, Pancreatitis, MI. SGLT2 cause DKA in 4% of pts with DM-1, but 0.5% or less of pts with DKA2
+<p>
+Common triggers of HHS: Volume depletion, infection
+
     </div> <!-- xID="CPHintText" -->
 
 </div> <!-- xID="CPBody" -->
